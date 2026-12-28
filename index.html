@@ -72,7 +72,7 @@ button.remove{flex:none;min-height:40px;padding:6px 12px;color:var(--pos)}
 .msg{font-size:14px}
 .msg.ok{color:var(--neg)} .msg.bad{color:var(--warn)}
 .spacer{flex:1}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:6px 0 14px}
 .kpi{background:var(--accent-soft);border-radius:12px;padding:12px;text-align:center}
 .kpi .k{font-size:13px;color:var(--muted)}
 .kpi .v{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:22px}
@@ -116,6 +116,7 @@ h3:first-of-type{margin-top:6px}
 .money-table .dot{display:inline-block;margin:0 7px 0 0;width:11px;height:11px;vertical-align:-1px}
 .money-table .wtag{color:var(--muted);font-size:13px;white-space:nowrap}
 .money-table tfoot td{border-top:2px solid var(--line);border-bottom:none;font-weight:700;background:var(--accent-soft)}
+.money-table tfoot td:nth-child(3){white-space:nowrap}
 .money-table tfoot td:first-child{border-radius:0 0 0 10px}
 .money-table tfoot td:last-child{border-radius:0 0 10px 0}
 .print-only{display:none}
@@ -142,14 +143,24 @@ body.print-preview .preview-bar .spacer{flex:1}
   .filters .wide{grid-column:1/-1}
   .stats{grid-template-columns:repeat(3,1fr)}
   .kpis{grid-template-columns:1fr 1fr}
+  .kpis .kpi:last-child{grid-column:1/-1}
+  .kpi .v{font-size:19px}
   .pies{grid-template-columns:1fr}
   .hbar .nm{flex-basis:38%}
   section{padding:14px}
   .corr{font-size:13px}
   .piebox svg{width:140px;height:140px}
   h1{font-size:23px}
-  .money-table{font-size:13.5px}
-  .money-table th,.money-table td{padding:8px 6px}
+  .money-table{font-size:11.5px;table-layout:fixed}
+  .money-table thead th{font-size:11.5px}
+  .money-table th,.money-table td{padding:8px 4px}
+  .money-table th:nth-child(1){width:31%}
+  .money-table th:nth-child(2){width:22%}
+  .money-table th:nth-child(3){width:15%}
+  .money-table th:nth-child(4){width:16%}
+  .money-table th:nth-child(5){width:16%}
+  .money-table td:first-child{overflow-wrap:anywhere}
+  .money-table tfoot td:nth-child(3){white-space:normal}
 }
 @media print{
   @page{size:A4;margin:14mm 12mm}
@@ -173,7 +184,8 @@ body.print-preview .preview-bar .spacer{flex:1}
   h3{break-after:avoid}
   .kpis,.chartbox,.piebox,table,.hbar{break-inside:avoid}
   .pies{grid-template-columns:1fr 1fr}
-  .kpis{grid-template-columns:repeat(4,1fr)}
+  .kpis{grid-template-columns:repeat(5,1fr)}
+  .kpi .v{font-size:17px}
   a{color:inherit;text-decoration:none}
 }
 </style>
@@ -238,10 +250,10 @@ body.print-preview .preview-bar .spacer{flex:1}
       <p class="print-hint">輸入投入金額後，下方會依各基金比例拆分金額並估算每月配息。按列印預覽後畫面只留組合結果，再用瀏覽器或裝置的「列印／分享」選「另存為 PDF」即可存檔。</p>
     </div>
     <div id="resultsBody"></div>
-    <div class="print-only print-foot">走勢以月末淨值計算、買進持有不再平衡，未含配息再投資；配息金額為依當期年化配息率估算，實際依各基金配息公告，配息來源可能為本金。過去績效不代表未來表現，本頁僅供試算參考，不構成投資建議。</div>
+    <div class="print-only print-foot">走勢以月末淨值計算、買進持有不再平衡；名稱含「單位數」之基金不發現金配息，歷史走勢以目前年化配息率逐月估算配回單位數並加回帳戶價值（非實際歷史配息紀錄，屬估算；無年化配息率資料者未加回），現金配息基金之配息領出、未再投資。配息金額為依當期年化配息率估算，實際依各基金配息公告，配息來源可能為本金。過去績效不代表未來表現，本頁僅供試算參考，不構成投資建議。</div>
   </section>
 
-  <p class="foot">資料日期 2026-12-28，來源 MoneyDJ（基金基本資料、配息率、淨值歷史、持股與產業佔比）；基金清單為先前提供之 438 檔，其中貨幣帳戶 10 檔與全權委託 3 檔在 MoneyDJ 無對應頁面，未列入可選名單。走勢以月末淨值計算、買進持有不再平衡，未含配息再投資，配息基金的實際總報酬會高於圖示。過去績效不代表未來表現，本頁僅供試算參考，不構成投資建議。</p>
+  <p class="foot">資料日期 2026-12-28，來源 MoneyDJ（基金基本資料、配息率、淨值歷史、持股與產業佔比）；基金清單為先前提供之 438 檔，其中貨幣帳戶 10 檔與全權委託 3 檔在 MoneyDJ 無對應頁面，未列入可選名單。走勢以月末淨值計算、買進持有不再平衡；名稱含「單位數」之基金不發現金配息，歷史走勢以目前年化配息率逐月估算配回單位數並加回帳戶價值（非實際歷史配息紀錄，屬估算；無年化配息率資料者未加回），現金配息基金之配息領出、未再投資，其實際總報酬會高於圖示。過去績效不代表未來表現，本頁僅供試算參考，不構成投資建議。</p>
 </div>
 
 <script>
@@ -256,6 +268,9 @@ function fmtNum(x,d){ if(x==null||isNaN(x)) return "—"; return x.toFixed(d==nu
 function cls(x){ return x==null?"":(x>0?"pos":(x<0?"neg":"")); }
 function fmtMoney(x){ if(x==null||isNaN(x)) return "—"; return Math.round(x).toLocaleString("zh-TW"); }
 function monthLabel(mi){ var y=Math.floor(mi/12), m=mi%12+1; return y+"/"+(m<10?"0":"")+m; }
+/* 名稱含「單位數」者為單位數配息：不發現金，每期配回單位數加回帳戶價值 */
+function isUnit(f){ return f.n.indexOf("單位數")>=0; }
+function unitMonthlyRate(f){ return (isUnit(f)&&f.dr!=null)?f.dr/1200:0; }
 
 /* ---------- picker ---------- */
 function fillSelect(id, values, allLabel){
@@ -289,7 +304,7 @@ function renderPicker(){
     return '<div class="frow"><div class="info">'+
       '<a class="name" href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.n)+'</a>'+
       '<div class="meta"><span class="chip">'+esc(f.c)+'</span><span class="chip">'+esc(f.t)+'</span>'+
-      '<span class="chip">'+esc(f.cur)+'</span><span class="chip">配息 '+esc(f.df)+'</span>'+
+      '<span class="chip">'+esc(f.cur)+'</span><span class="chip">配息 '+esc(f.df)+(isUnit(f)?'／單位數（非現金）':'')+'</span>'+
       '<span class="chip">近1年 <b class="'+cls(f.r1)+'">'+fmtPct(f.r1,1)+'</b></span></div></div>'+
       '<button type="button" class="add'+(sel?"":" primary")+'" data-add="'+i+'" '+(sel||selected.length>=5?"disabled":"")+'>'+(sel?"已加入":"加入")+'</button></div>';
   }).join("") : '<div class="frow">沒有符合條件的基金，請調整篩選。</div>';
@@ -338,13 +353,13 @@ function renderSelected(){
         '<span class="dot" style="background:'+PALETTE[k]+'"></span><div class="info">'+
         '<a class="name" href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.n)+'</a>'+
         '<div class="meta"><span class="chip">'+esc(f.c)+'</span><span class="chip">'+esc(f.t)+'</span>'+
-        '<span class="chip">'+esc(f.cur)+'</span><span class="chip">配息 '+esc(f.df)+'</span></div></div>'+
+        '<span class="chip">'+esc(f.cur)+'</span><span class="chip">'+(isUnit(f)?'月配／單位數（配回單位，非現金）':'配息 '+esc(f.df))+'</span></div></div>'+
         '<button type="button" class="remove" data-remove="'+s.i+'">移除</button></div>'+
         '<div class="wrow"><input type="range" min="1" max="100" step="1" value="'+s.w+'" data-range="'+k+'" aria-label="比例滑桿">'+
         '<span class="wnum"><input type="number" min="1" max="100" step="1" value="'+s.w+'" data-num="'+k+'" aria-label="比例百分比">%</span></div>'+
         '<div class="stats">'+
         '<div class="stat"><div class="k">註冊地</div><div class="v" style="font-family:inherit;font-size:15px">'+esc(f.dom||"—")+'</div></div>'+
-        '<div class="stat"><div class="k">年化配息率</div><div class="v">'+(f.dr==null?"—":fmtNum(f.dr)+"%")+'</div></div>'+
+        '<div class="stat"><div class="k">'+(isUnit(f)?'年化配息率（單位數）':'年化配息率')+'</div><div class="v">'+(f.dr==null?"—":fmtNum(f.dr)+"%")+'</div></div>'+
         '<div class="stat"><div class="k">1年累積報酬</div><div class="v '+cls(f.r1)+'">'+fmtPct(f.r1,1)+'</div></div>'+
         '<div class="stat"><div class="k">3年累積報酬</div><div class="v '+cls(f.r3)+'">'+fmtPct(f.r3,1)+'</div></div>'+
         '<div class="stat"><div class="k">5年累積報酬</div><div class="v '+cls(f.r5)+'">'+fmtPct(f.r5,1)+'</div></div>'+
@@ -390,9 +405,13 @@ function computePortfolio(){
     return maps.every(function(m){return m[mi]!=null;});
   }).sort(function(a,b){return a-b;});
   var base=selected.map(function(s,k){return maps[k][months[0]];});
-  var series=months.map(function(mi){
+  /* 單位數基金逐月估算配回並加回帳戶價值：價值因子=(NAV_t/NAV_0)×(1+dr/1200)^t
+     （以目前年化配息率估算，非實際歷史配息；dr 無資料者不加回） */
+  var series=months.map(function(mi,t){
     var v=0;
-    selected.forEach(function(s,k){ v+=s.w/100*maps[k][mi]/base[k]; });
+    selected.forEach(function(s,k){
+      v+=s.w/100*maps[k][mi]/base[k]*Math.pow(1+unitMonthlyRate(FUNDS[s.i]),t);
+    });
     return v*100;
   });
   var rets=[];
@@ -421,8 +440,8 @@ function computePortfolio(){
   }
   // per-fund monthly returns on common months (for correlation)
   var fundRets=selected.map(function(s,k){
-    var r=[];
-    for(var j=1;j<months.length;j++) r.push(maps[k][months[j]]/maps[k][months[j-1]]-1);
+    var r=[], g=1+unitMonthlyRate(FUNDS[s.i]);
+    for(var j=1;j<months.length;j++) r.push(maps[k][months[j]]/maps[k][months[j-1]]*g-1);
     return r;
   });
   function corr(a,b){
@@ -432,7 +451,12 @@ function computePortfolio(){
     for(var j=0;j<a.length;j++){ num+=(a[j]-ma)*(b[j]-mb); da+=(a[j]-ma)*(a[j]-ma); db+=(b[j]-mb)*(b[j]-mb); }
     return (da&&db)?num/Math.sqrt(da*db):null;
   }
-  var divAnnual=selected.reduce(function(a,s){return a+s.w/100*(FUNDS[s.i].dr||0);},0);
+  var cashAnnual=0, unitAnnual=0, hasUnit=false, unitNoDr=0;
+  selected.forEach(function(s){
+    var f=FUNDS[s.i];
+    if(isUnit(f)){ hasUnit=true; if(f.dr==null) unitNoDr++; else unitAnnual+=s.w/100*f.dr; }
+    else cashAnnual+=s.w/100*(f.dr||0);
+  });
   // currency exposure
   var curMap={};
   selected.forEach(function(s){ var c=FUNDS[s.i].cur; curMap[c]=(curMap[c]||0)+s.w; });
@@ -459,7 +483,9 @@ function computePortfolio(){
   return {months:months,series:series,sd1y:sd1y,sharpe:sharpe,
     maxDD:maxDD*100,ddFrom:ddFrom,ddTo:ddTo,
     p1:period(12),p3:period(36),p5:period(60),
-    divAnnual:divAnnual,divMonthly:divAnnual/12,
+    cashAnnual:cashAnnual,cashMonthly:cashAnnual/12,
+    unitAnnual:unitAnnual,unitMonthly:unitAnnual/12,
+    hasUnit:hasUnit,unitNoDr:unitNoDr,
     curMap:curMap,secMap:secMap,secUndisclosed:Math.max(0,100-secCovered),
     holdings:holdings,holdRest:Math.max(0,100-holdings.reduce(function(a,h){return a+h.pct;},0)),
     fundRets:fundRets,corr:corr};
@@ -537,29 +563,47 @@ function renderResults(){
   }
   var html="";
   html+='<div class="kpis">'+
-    '<div class="kpi"><div class="k">當期複合配息率／月</div><div class="v">'+fmtNum(r.divMonthly)+'%</div><div class="s">加權年化 '+fmtNum(r.divAnnual)+'% ÷ 12</div></div>'+
+    '<div class="kpi"><div class="k">現金複合配息率／月</div><div class="v">'+fmtNum(r.cashMonthly)+'%</div><div class="s">加權年化 '+fmtNum(r.cashAnnual)+'% ÷ 12</div></div>'+
+    '<div class="kpi"><div class="k">單位數配回率／月</div><div class="v">'+fmtNum(r.unitMonthly)+'%</div><div class="s">加權年化 '+fmtNum(r.unitAnnual)+'% ÷ 12，加回帳戶價值</div></div>'+
     '<div class="kpi"><div class="k">一年標準差</div><div class="v">'+(r.sd1y==null?"—":fmtNum(r.sd1y)+"%")+'</div><div class="s">近12個月月報酬年化</div></div>'+
     '<div class="kpi"><div class="k">最大回撤</div><div class="v neg">'+fmtPct(r.maxDD)+'</div><div class="s">'+monthLabel(r.ddFrom)+' → '+monthLabel(r.ddTo)+'</div></div>'+
     '<div class="kpi"><div class="k">夏普值</div><div class="v">'+(r.sharpe==null?"—":fmtNum(r.sharpe))+'</div><div class="s">全期間月報酬年化，無風險利率以 0 計</div></div>'+
     '</div>';
   var amtValid=investAmount>0;
-  var totalMonthly=amtValid?investAmount*r.divMonthly/100:null;
+  var totalCash=amtValid?investAmount*r.cashMonthly/100:null;
+  var totalUnit=amtValid?investAmount*r.unitMonthly/100:null;
+  /* 假設淨值不變：單位數部分逐月配回複利 12 個月，其餘不變，現金配息領出不計入 */
+  var value12m=amtValid?selected.reduce(function(a,s){
+    var f=FUNDS[s.i];
+    return a+investAmount*s.w/100*Math.pow(1+unitMonthlyRate(f),12);
+  },0):null;
   html+='<h3>投入金額與月配息試算</h3>'+
-    '<table class="money-table"><thead><tr><th>基金</th><th>金額（元）</th><th>年化配息率</th><th>估計月配息（元）</th></tr></thead><tbody>'+
+    '<table class="money-table"><thead><tr><th>基金</th><th>金額（元）</th><th>年化配息率</th><th>每月現金配息（元）</th><th>每月配回單位數（首期，元）</th></tr></thead><tbody>'+
     selected.map(function(s,k){
-      var f=FUNDS[s.i], a=amtValid?investAmount*s.w/100:null;
+      var f=FUNDS[s.i], a=amtValid?investAmount*s.w/100:null, unit=isUnit(f);
       var m=(a!=null&&f.dr!=null)?a*f.dr/100/12:null;
-      return '<tr><td><span class="dot" style="background:'+PALETTE[k]+'"></span>'+esc(f.n)+' <span class="wtag">'+fmtNum(s.w,0)+'%</span></td>'+
-        '<td>'+fmtMoney(a)+'</td><td>'+(f.dr==null?"—":fmtNum(f.dr)+"%")+'</td><td>'+fmtMoney(m)+'</td></tr>';
+      var cash=unit?(a!=null?0:null):m;
+      var back=unit?m:(a!=null?0:null);
+      var mode=unit?'單位數配息（非現金）':(f.df==="無"?'不配息':'現金配息');
+      return '<tr><td><span class="dot" style="background:'+PALETTE[k]+'"></span>'+esc(f.n)+' <span class="wtag">'+fmtNum(s.w,0)+'%・'+mode+'</span></td>'+
+        '<td>'+fmtMoney(a)+'</td><td>'+(f.dr==null?"—":fmtNum(f.dr)+"%")+'</td><td>'+fmtMoney(cash)+'</td><td>'+fmtMoney(back)+'</td></tr>';
     }).join("")+
     '</tbody><tfoot><tr><td>合計（投入 '+fmtMoney(amtValid?investAmount:null)+' 元）</td>'+
-    '<td>'+fmtMoney(amtValid?investAmount:null)+'</td><td>'+fmtNum(r.divAnnual)+'%</td><td>'+fmtMoney(totalMonthly)+'</td></tr></tfoot></table>'+
+    '<td>'+fmtMoney(amtValid?investAmount:null)+'</td>'+
+    '<td><span class="wtag">現金</span> '+fmtNum(r.cashAnnual)+'%<br><span class="wtag">單位數</span> '+fmtNum(r.unitAnnual)+'%</td>'+
+    '<td>'+fmtMoney(totalCash)+'</td><td>'+fmtMoney(totalUnit)+'</td></tr></tfoot></table>'+
     '<p class="note">'+(amtValid
-      ? '投入 '+fmtMoney(investAmount)+' 元，依當期複合配息率估算每月配息約 '+fmtMoney(totalMonthly)+' 元（一年約 '+fmtMoney(totalMonthly*12)+' 元）。'
+      ? '投入 '+fmtMoney(investAmount)+' 元，估計每月現金配息約 '+fmtMoney(totalCash)+' 元（一年約 '+fmtMoney(totalCash*12)+' 元）'+
+        (r.hasUnit?'；單位數基金首期每月配回約 '+fmtMoney(totalUnit)+' 元，逐月加回帳戶價值複利，假設淨值不變，12 個月後帳戶價值約 '+fmtMoney(value12m)+' 元（現金配息領出未計入）':'')+'。'
       : '請在上方輸入投入金額，即可估算每月配息。')+
-    '各基金月配息＝該基金金額 × 年化配息率 ÷ 12；不配息或配息率無資料者以 0 計入合計。金額以同一幣別估算，未計匯率、手續費與稅負；配息為估算值，實際金額依各基金配息公告，配息來源可能為本金。</p>';
+    '各基金每月配息（現金或配回單位數）＝該基金金額 × 年化配息率 ÷ 12，單位數基金現金配息為 0、配回金額逐月加回帳戶價值，下一期以加回後價值計算；不配息或配息率無資料者以 0 計入合計'+
+    (r.unitNoDr?'（含 '+r.unitNoDr+' 檔單位數基金無年化配息率資料，配回以 0 計）':'')+
+    '。金額以同一幣別估算，未計匯率、手續費與稅負；配息為估算值，實際金額依各基金配息公告，配息來源可能為本金。</p>';
   html+='<h3>複合走勢（買進持有，起始 = 100）</h3>'+
-    '<p class="hint">期間 '+monthLabel(r.months[0])+' ～ '+monthLabel(r.months[monthsCount-1])+'，共 '+monthsCount+' 個月，以歷史最短的基金為準；依初始比例買進後不再平衡，淨值未含配息再投資。</p>'+
+    '<p class="hint">期間 '+monthLabel(r.months[0])+' ～ '+monthLabel(r.months[monthsCount-1])+'，共 '+monthsCount+' 個月，以歷史最短的基金為準；依初始比例買進後不再平衡。'+
+    (r.hasUnit
+      ? '單位數基金以目前年化配息率逐月估算配回單位數並加回帳戶價值（非實際歷史配息紀錄，屬估算'+(r.unitNoDr?'；其中 '+r.unitNoDr+' 檔無年化配息率資料，未加回':'')+'），現金配息基金之配息領出、未再投資；下方組合報酬、一年標準差、最大回撤、夏普值與相關係數均以此調整後走勢計算。'
+      : '現金配息領出、未再投資，實際總報酬會高於圖示。')+'</p>'+
     '<div class="chartbox" id="chartbox">'+lineChart(r.months,r.series)+'<div class="tooltip" id="tooltip"></div></div>';
   html+='<h3>組合報酬</h3><table><thead><tr><th>期間</th><th>累積報酬</th><th>年化報酬</th></tr></thead><tbody>'+
     prow("近 1 年",r.p1)+prow("近 3 年",r.p3)+prow("近 5 年",r.p5)+
@@ -584,7 +628,7 @@ function renderResults(){
             return '<td>'+(c==null?"—":c.toFixed(2))+'</td>';
           }).join("")+'</tr>';
       }).join("")+'</tbody></table></div>'+
-      '<p class="note">以共同期間月報酬計算，數值越接近 1 走勢越同步、分散效果越低；接近 0 或負值代表分散效果較佳。</p>';
+      '<p class="note">以共同期間月報酬計算'+(r.hasUnit?'（單位數基金月報酬含以目前年化配息率估算之配回）':'')+'，數值越接近 1 走勢越同步、分散效果越低；接近 0 或負值代表分散效果較佳。</p>';
   }
   body.innerHTML=html;
   // hover tooltip
@@ -616,8 +660,9 @@ fillSelect("fCompany",uniq("c"),"全部公司");
 fillSelect("fType",uniq("t"),"全部類型");
 fillSelect("fDiv",["月配","季配","半年配","年配","無"],"全部配息狀況");
 fillSelect("fCur",uniq("cur"),"全部幣別");
-["q","fCompany","fType","fDiv","fCur"].forEach(function(id){
-  document.getElementById(id).addEventListener("input",renderPicker);
+/* 搜尋框只聽 input、下拉只聽 change，避免失焦 change 重繪清單吞掉「加入」的第一次點擊 */
+document.getElementById("q").addEventListener("input",renderPicker);
+["fCompany","fType","fDiv","fCur"].forEach(function(id){
   document.getElementById(id).addEventListener("change",renderPicker);
 });
 document.getElementById("btnEqual").addEventListener("click",function(){ equalSplit(); renderAll(); });
